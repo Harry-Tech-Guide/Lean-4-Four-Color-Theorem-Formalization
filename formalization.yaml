@@ -2,15 +2,15 @@
 version: "v0.4"
 
 project:
-  name: "The Combinatorial Four Color Theorem in Lean 4"
+  name: "The Four Color Theorem (Combinatorial and Topological R^2) in Lean 4"
   description: >-
-    A self-contained, zero-Mathlib Lean 4 formalization of the Combinatorial Four Color Theorem:
-    every finite, complete, Euler-planar, bridgeless orientable combinatorial map (involutive
-    hypermap, `e^2 = id`, `e ∘ n ∘ f = id`) admits a proper 4-coloring of its faces
-    (`Solution.four_color_theorem`). Follows the published mathematics of Robertson, Sanders,
-    Seymour, and Thomas (1996/1997) and Gonthier's hypermap framework (2008), verifying all 633
-    unavoidable configurations (249 D-reducible and 384 C-reducible) and all 5 cartwheel
-    discharging trees directly inside the Lean kernel without `native_decide`.
+    A self-contained, zero-Mathlib Lean 4 formalization of both the Combinatorial Four Color
+    Theorem (`Solution.four_color_theorem`) over finite orientable combinatorial maps
+    (`Spec.Hypermap`, `e^2 = id`, `e ∘ n ∘ f = id`) and the Topological R^2 Four Color Theorem
+    (`Solution.four_color_real_plane`) over open connected regions of Dedekind-cut `Spec.Real`
+    × `Spec.Real` (`Spec.SimpleMap`, allowing unbounded or infinitely many regions). Built purely
+    on Lean 4's prelude (`0` external dependencies), following the published mathematics of
+    Robertson, Sanders, Seymour, and Thomas (1996/1997) and Gonthier (2008).
   authors:
     - "Harry Wang"
   responsible_maintainers:
@@ -63,9 +63,11 @@ sources:
     relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
-      Adapts the combinatorial dart/permutation hypermap formulation of planarity, bridgelessness,
-      and face 4-coloring; all definitions and proofs are written from scratch in Lean 4 with
-      zero transliteration of Coq or C source code.
+      Adapts both the combinatorial dart/permutation hypermap formulation (`Spec.Hypermap`,
+      planarity, bridgelessness, face 4-coloring) and the real-plane map formulation
+      (`Spec.SimpleMap`, `Spec.notCorner`, `Spec.Adjacent`, `Spec.ColorableWith 4`); all
+      definitions and proofs are written from scratch in Lean 4 with zero Mathlib and zero
+      transliteration of Coq or C source code.
 
 related_formalizations:
   - id: "https://github.com/math-comp/fourcolor"
@@ -73,7 +75,7 @@ related_formalizations:
     note: "Gonthier's original Coq/Rocq Mathematical Components formalization."
   - id: "PALOMAR-2026-09-27-000005"
     relationship: "independent"
-    note: "Prior Lean 4 Mathlib-based port of Gonthier's Coq Four Color Theorem formalization; the present repository is an independent, de novo, zero-Mathlib formalization following RSST (1997)."
+    note: "Prior Lean 4 Mathlib-based port of Gonthier's Coq Four Color Theorem formalization; the present repository is an independent, de novo, zero-Mathlib formalization constructing `Spec.Real` via Dedekind cuts on Lean 4's prelude alongside RSST (1997)."
 
 automation:
   methods:
@@ -86,15 +88,17 @@ automation:
 
 status:
   scope: >-
-    Formalizes the complete Combinatorial Four Color Theorem (`four_color_theorem` in
-    zero-import `Challenge.lean` and `Solution.lean`) over orientable combinatorial maps
-    (`Spec.Hypermap`, i.e., involutive hypermaps satisfying `e^2 = id` and `e ∘ n ∘ f = id`,
-    prelude-only, zero Mathlib): every finite complete dart map satisfying Euler genus-0
-    planarity (`V - E + F = 2 * C`) and bridgelessness admits a proper 4-face-coloring
-    (`Spec.MapColoring`). Semantic non-vacuity and sharpness ($K_4$ planar and 4-colorable but
-    not 3-colorable; $K_5$ non-planar and not 4-colorable) are proved in `SanityChecks.lean`.
-    Point-set / Jordan-curve analytic topology in R^2, general non-involutive hyperedges
-    (`e^k = id` for `k >= 3`), and bridges to Mathlib's `SimpleGraph` are outside scope.
+    Formalizes both the Combinatorial Four Color Theorem (`four_color_theorem`) over orientable
+    combinatorial maps (`Spec.Hypermap`, `e^2 = id`, `e ∘ n ∘ f = id`) and the Topological R^2
+    Four Color Theorem (`four_color_real_plane`) over open connected regions of Dedekind-cut
+    `Spec.Real × Spec.Real` (`Spec.SimpleMap`, allowing unbounded or infinitely many regions)
+    in zero-import `Challenge.lean` and `Solution.lean`, prelude-only with zero Mathlib.
+    Semantic non-vacuity and sharpness are proved in `SanityChecks.lean` (`K4_hypermap`,
+    `K5_hypermap`, Dedekind LUB completeness `r2_real_has_sup`, corner sharpness
+    `quadrantMap_colorable2`, planar $K_4$ 4-color sharpness `brickK4Map_not_colorable3`, and
+    infinite unbounded strips `stripMap_infinite`). General non-involutive hyperedges (`e^k = id`
+    for `k >= 3`), analytic Jordan curve theorem in arbitrary non-grid embeddings, and bridges
+    to Mathlib's `SimpleGraph` / `Real` are outside scope.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -110,13 +114,24 @@ status:
         - "Classical.choice"
         - "Quot.sound"
       comparator_config: "comparator.json"
+    - declaration: "four_color_real_plane"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
 
 review:
   status: "agent-reviewed"
   notes: >-
-    Audited across all source modules for zero `sorry` (outside `Challenge.lean`), zero custom
-    axioms, zero `native_decide` / `bv_decide` / `ofReduceBool`, <=10,000 physical lines per file,
-    and verified via standalone fresh kernel replay (`leanchecker --fresh Solution`, exit 0),
-    `lake comparator` (`bwrap` sandbox + statement/axiom check + `Lean default` kernel `--from-export`,
-    exit 0 in 2,458.05 s CPU), and `nanoda_bin` external Rust kernel checks (`comparator.json`
-    enables `nanoda` for high-memory runner execution).
+    Audited across all source modules (`325` `.lean` files) for zero `sorry` (outside
+    `Challenge.lean`), zero custom axioms, zero `native_decide` / `bv_decide` / `ofReduceBool`,
+    <=10,000 physical lines per file (max `6,380`), zero BOMs, and byte-for-byte `Spec`/`Challenge`
+    namespace parity. In `v1` (`5827dae`), verified on Palomar (`nanoda_bin` + Lean `v4.35.0`,
+    `8.50 GiB` peak). On `feat/real-plane-v2`, verified locally under WSL2 `bwrap` `lake comparator`
+    for both `four_color_theorem` and `four_color_real_plane` (`solution_pruned_v2.export`:
+    `5,643,720` lines, `0` `sorryAx`, `1.26 GiB` peak; `lake comparator` `exit 0` in `2,129.84 s`
+    CPU / `625.5 MiB` RSS) and strict `nanoda_bin 0.4.19` (`unpermitted_axiom_hard_error: true`,
+    `33,111` declarations checked, `0` errors, `102.82 min` CPU / `2.56 GiB` RSS).
