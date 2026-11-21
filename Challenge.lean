@@ -6,13 +6,13 @@ module
 # Palomar / Comparator Challenge Specification: The Four Color Theorem
 
 This file (`Challenge.lean`) is the self-contained top-level challenge specification for the
-Lean 4 formalization of the Combinatorial Four Color Theorem, following the Palomar Registry and
-Lean FRO `Comparator` conventions:
+Lean 4 formalization of the Four Color Theorem (both combinatorial hypermaps and the analytic
+$\mathbb{R}^2$ plane), following the Palomar Registry and Lean FRO `Comparator` conventions:
 - **Zero `import` lines** (depends solely on Lean 4's built-in prelude, with no external or local
   module imports, macros, custom notations, or attributes).
 - Defines the complete mathematical specification (`namespace Spec ... end Spec`, identical to
-  `Spec.lean`) and states the hypothesis-free `four_color_theorem` with `sorry`.
-  The unconditional proof is provided in `Solution.lean`.
+  `Spec.lean`) and states both `four_color_theorem` and `four_color_real_plane` with `sorry`.
+  The unconditional proofs are provided in `Solution.lean`.
 
 ## Core Mathematical Specification Summary
 - **`Spec.Hypermap`**:
@@ -32,6 +32,10 @@ Lean FRO `Comparator` conventions:
 - **`Spec.MapColoring H`**:
   A proper 4-coloring (`Spec.Color = {c0, c1, c2, c3}`) of the faces of `H` (constant on each
   `face` orbit and assigning distinct colors across every `edge` pair `d` and `H.edge.f d`).
+- **`Spec.SimpleMap m` & `Spec.ColorableWith 4 m`**:
+  Gonthier-style planar map specification over Dedekind reals `Spec.Real` and `Spec.Point := Real × Real`:
+  a symmetric, transitive map `m : Point → Point → Prop` whose classes are open and connected
+  admits a 4-class coarsening `k` preserving `Adjacent` (shared `notCorner` closure boundary points).
 -/
 
 namespace Spec
@@ -184,6 +188,92 @@ def IsCompleteDarts (H : Hypermap) (darts : List H.Dart) : Prop :=
 def IsPlanar (H : Hypermap) [BEq H.Dart] (darts : List H.Dart) (fuel : Nat := darts.length) : Prop :=
   Hypermap.isPlanar H fuel darts = true
 
+/-!
+## Analytic $\mathbb{R}^2$ Four Color Theorem Specification
+-/
+
+/-- Canonical reduced fractions `p / q` with `q > 0` and `gcd |p| q = 1`. -/
+structure Rat where
+  num : Int
+  den : Nat
+  den_pos : 0 < den
+  reduced : Nat.gcd num.natAbs den = 1
+
+/-- Strict order on reduced rationals. -/
+def Rat.lt (p q : Rat) : Prop :=
+  p.num * Int.ofNat q.den < q.num * Int.ofNat p.den
+
+/-- Classic Dedekind lower cuts of `ℚ`: nonempty, bounded above, downward-closed, no maximum. -/
+structure Real where
+  cut      : Rat → Prop
+  nonempty : ∃ q : Rat, cut q
+  bounded  : ∃ u : Rat, ∀ q : Rat, cut q → Rat.lt q u
+  lower    : ∀ q r : Rat, Rat.lt r q → cut q → cut r
+  isOpen   : ∀ q : Rat, cut q → ∃ r : Rat, Rat.lt q r ∧ cut r
+
+/-- Strict order on Dedekind reals (`x < y`). -/
+def Real.lt (x y : Real) : Prop := ∃ q : Rat, y.cut q ∧ ¬ x.cut q
+
+abbrev Point  := Real × Real
+abbrev Region := Point → Prop
+abbrev Map    := Point → Region
+
+/-- Open axis-aligned rectangle `(x1, x2) × (y1, y2)` in `ℝ²`. -/
+def OpenRect (x1 x2 y1 y2 : Real) : Region :=
+  fun (x, y) => Real.lt x1 x ∧ Real.lt x x2 ∧ Real.lt y1 y ∧ Real.lt y y2
+
+/-- A planar region is open if every point lies in an open rectangle contained in it. -/
+def IsOpen (r : Region) : Prop :=
+  ∀ z, r z → ∃ x1 x2 y1 y2, OpenRect x1 x2 y1 y2 z ∧ ∀ w, OpenRect x1 x2 y1 y2 w → r w
+
+/-- Topological closure of a planar region. -/
+def Closure (r : Region) : Region :=
+  fun z => ∀ u : Region, IsOpen u → u z → ∃ w, u w ∧ r w
+
+/-- Topological connectedness: no nontrivial partition by two open sets. -/
+def IsConnected (r : Region) : Prop :=
+  ∀ u v : Region, IsOpen u → IsOpen v → (∀ z, r z → u z ∨ v z) →
+    (∃ z, r z ∧ u z) → (∃ z, r z ∧ v z) → ∃ z, r z ∧ u z ∧ v z
+
+/-- A map is a symmetric, transitive partial equivalence relation whose classes are regions. -/
+structure PlainMap (m : Map) : Prop where
+  symm  : ∀ z1 z2, m z1 z2 → m z2 z1
+  trans : ∀ z1 z2 z3, m z1 z2 → m z2 z3 → m z1 z3
+
+/-- Every region is open and connected (allowing unbounded or infinitely many regions). -/
+structure SimpleMap (m : Map) : Prop extends PlainMap m where
+  isOpen      : ∀ z, IsOpen (m z)
+  isConnected : ∀ z, IsConnected (m z)
+
+/-- Domain of a map (points belonging to their own region). -/
+def inMap (m : Map) : Region := fun z => m z z
+
+/-- `m` has at most `n` regions. -/
+def AtMostRegions (n : Nat) (m : Map) : Prop :=
+  ∃ f : Nat → Point, ∀ z, inMap m z → ∃ i, i < n ∧ m (f i) z
+
+/-- Submap of regions whose closure contains `z`. -/
+def cornerMap (m : Map) (z : Point) : Map := fun z1 z2 => m z1 z2 ∧ Closure (m z1) z
+
+/-- A point `z` is not a multi-region corner if at most two regions contain `z` in their closure. -/
+def notCorner (m : Map) (z : Point) : Prop := AtMostRegions 2 (cornerMap m z)
+
+/-- Common boundary points of the regions of `z1` and `z2`. -/
+def border (m : Map) (z1 z2 : Point) : Region := fun z => Closure (m z1) z ∧ Closure (m z2) z
+
+/-- Two regions are adjacent if their closures share a non-corner boundary point. -/
+def Adjacent (m : Map) (z1 z2 : Point) : Prop := ∃ z, notCorner m z ∧ border m z1 z2 z
+
+/-- A proper map coloring coarsens `m` without merging adjacent distinct regions. -/
+structure MapColoringR2 (m k : Map) : Prop extends PlainMap k where
+  sub_domain : ∀ z, inMap k z → inMap m z
+  covers     : ∀ z w, m z w → k z w
+  proper_adj : ∀ z1 z2, k z1 z2 → Adjacent m z1 z2 → m z1 z2
+
+/-- `m` is colorable with at most `n` colors. -/
+def ColorableWith (n : Nat) (m : Map) : Prop :=
+  ∃ k : Map, MapColoringR2 m k ∧ AtMostRegions n k
+
 end Spec
 
 /-- The Four Color Theorem (Challenge Specification). -/
@@ -192,3 +282,7 @@ theorem four_color_theorem (H : Spec.Hypermap) [DecidableEq H.Dart] (darts : Lis
     (h_planar : Spec.IsPlanar H darts)
     (h_bridgeless : Spec.Hypermap.isBridgeless H darts) :
     Nonempty (Spec.MapColoring H) := sorry
+
+/-- The Analytic R^2 Four Color Theorem (Challenge Specification). -/
+theorem four_color_real_plane (m : Spec.Map) (h : Spec.SimpleMap m) :
+    Spec.ColorableWith 4 m := sorry
