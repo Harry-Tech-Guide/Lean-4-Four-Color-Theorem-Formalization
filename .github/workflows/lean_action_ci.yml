@@ -11,10 +11,10 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
-      # The full proof tree (~240 modules) is far too heavy for a hosted runner, so CI builds only
-      # the light, auditable specification and sanity-check targets.
+      # The full 633-configuration proof tree (326 .lean files) exceeds standard hosted runner limits,
+      # so CI builds the specification, all 8 sanity checks, and Layers 0-2 of RealPlane.
       - uses: leanprover/lean-action@v1
         with:
-          build-args: "Spec Challenge SanityChecks"
+          build-args: "Spec Challenge SanityChecks FourColorTheorem.RealPlane.DedekindReal FourColorTheorem.RealPlane.RectConnectivity FourColorTheorem.RealPlane.FiniteDiscretize"
           test: false
           lint: false

@@ -126,11 +126,11 @@ status:
 review:
   status: "agent-reviewed"
   notes: >-
-    Audited across all source modules (`325` `.lean` files) for zero `sorry` (outside
+    Audited across all `326` tracked `.lean` files (`325` `module` files + `lakefile.lean`) for zero `sorry` (outside
     `Challenge.lean`), zero custom axioms, zero `native_decide` / `bv_decide` / `ofReduceBool`,
     <=10,000 physical lines per file (max `6,380`), zero BOMs, and byte-for-byte `Spec`/`Challenge`
     namespace parity. In `v1` (`5827dae`), verified on Palomar (`nanoda_bin` + Lean `v4.35.0`,
-    `8.50 GiB` peak). On `feat/real-plane-v2`, verified locally under WSL2 `bwrap` `lake comparator`
+    `8.50 GiB` peak). In `v2`, verified locally under WSL2 `bwrap` `lake comparator`
     for both `four_color_theorem` and `four_color_real_plane` (`solution_pruned_v2.export`:
     `5,643,720` lines, `0` `sorryAx`, `1.26 GiB` peak; `lake comparator` `exit 0` in `2,129.84 s`
     CPU / `625.5 MiB` RSS) and strict `nanoda_bin 0.4.19` (`unpermitted_axiom_hard_error: true`,

@@ -283,6 +283,6 @@ theorem four_color_theorem (H : Spec.Hypermap) [DecidableEq H.Dart] (darts : Lis
     (h_bridgeless : Spec.Hypermap.isBridgeless H darts) :
     Nonempty (Spec.MapColoring H) := sorry
 
-/-- The Analytic R^2 Four Color Theorem (Challenge Specification). -/
+/-- The Topological (Analytic $\mathbb{R}^2$) Four Color Theorem (Challenge Specification). -/
 theorem four_color_real_plane (m : Spec.Map) (h : Spec.SimpleMap m) :
     Spec.ColorableWith 4 m := sorry
