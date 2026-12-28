@@ -1,0 +1,84 @@
+cff-version: 1.2.0
+title: "The Four Color Theorem (Combinatorial and Topological R^2) in Lean 4"
+message: "If you use or reference this formalization, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Wang"
+    given-names: "Harry"
+    email: "Jx81221@gmail.com"
+    affiliation: "Independent Researcher, China"
+version: "2.0.0"
+commit: "327e1af57ab89eb66432603447fcb4b0fad74d18"
+date-released: "2026-12-28"
+license: Apache-2.0
+repository-code: "https://github.com/Harry-Tech-Guide/Lean-4-Four-Color-Theorem-Formalization"
+url: "https://palomar-registry.org/entry?id=PALOMAR-2026-11-20-000011&version=2"
+keywords:
+  - "Four Color Theorem"
+  - "Lean 4"
+  - "Formal Verification"
+  - "Interactive Theorem Proving"
+  - "Combinatorial Hypermap"
+  - "Dedekind Cuts"
+  - "Planar Graphs"
+  - "Palomar Registry"
+abstract: >-
+  A self-contained, zero-Mathlib Lean 4 (v4.35.0) formalization of both the
+  Combinatorial Four Color Theorem (Solution.four_color_theorem) over finite
+  orientable combinatorial hypermaps and the Topological R^2 Four Color Theorem
+  (Solution.four_color_real_plane) over arbitrary (possibly unbounded or
+  countably infinite) open connected planar maps on Dedekind-cut Spec.Real x
+  Spec.Real. Built exclusively on Lean 4's prelude (zero external dependencies,
+  zero native_decide, standard axioms [propext, Classical.choice, Quot.sound]
+  only) against a 288-line zero-import Challenge.lean, independently verified
+  by Lean's default kernel and the Rust nanoda kernel, and archived on the
+  Palomar Registry as PALOMAR-2026-11-20-000011 (v1 at 5827daedcf71 and v2 at
+  327e1af57ab8).
+references:
+  - type: article
+    title: "The four-colour theorem"
+    authors:
+      - family-names: "Robertson"
+        given-names: "Neil"
+      - family-names: "Sanders"
+        given-names: "Daniel P."
+      - family-names: "Seymour"
+        given-names: "Paul"
+      - family-names: "Thomas"
+        given-names: "Robin"
+    journal: "Journal of Combinatorial Theory, Series B"
+    volume: 70
+    issue: 1
+    start: 2
+    end: 44
+    year: 1997
+    doi: "10.1006/jctb.1997.1750"
+  - type: article
+    title: "A new proof of the four-colour theorem"
+    authors:
+      - family-names: "Robertson"
+        given-names: "Neil"
+      - family-names: "Sanders"
+        given-names: "Daniel P."
+      - family-names: "Seymour"
+        given-names: "Paul"
+      - family-names: "Thomas"
+        given-names: "Robin"
+    journal: "Electronic Research Announcements of the American Mathematical Society"
+    volume: 2
+    issue: 1
+    start: 17
+    end: 25
+    year: 1996
+    doi: "10.1090/S1079-6762-96-00003-0"
+  - type: article
+    title: "Formal proof — the four-color theorem"
+    authors:
+      - family-names: "Gonthier"
+        given-names: "Georges"
+    journal: "Notices of the American Mathematical Society"
+    volume: 55
+    issue: 11
+    start: 1382
+    end: 1393
+    year: 2008

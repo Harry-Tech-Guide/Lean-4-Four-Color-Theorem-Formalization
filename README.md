@@ -1,12 +1,12 @@
 # Four Color Theorem in Lean 4 (zero-Mathlib)
 
-[![Palomar Registry](https://img.shields.io/badge/Palomar-PALOMAR--2026--11--20--000011%20(v2)-brightgreen)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-20-000011&version=2)
+[![Palomar: registered v2](https://data.palomar-registry.org/badges/PALOMAR-2026-11-20-000011.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-20-000011&version=2)
 [![Lean 4](https://img.shields.io/badge/Lean-v4.35.0-blue)](./lean-toolchain)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](./LICENSE)
 
 A zero-Mathlib **Lean 4** (`leanprover/lean4:v4.35.0`, Lean `module` system) formalization of both the **Combinatorial Four Color Theorem** over orientable combinatorial maps (involutive hypermaps satisfying $e^2 = \mathrm{id}$ and $e \circ n \circ f = \mathrm{id}$) and the **Topological $\mathbb{R}^2$ Four Color Theorem** over open connected regions (`Spec.SimpleMap`) of Dedekind-cut `Spec.Real × Spec.Real`, following the *published mathematics* of Robertson–Sanders–Seymour–Thomas (RSST 1996/1997) and the hypermap and real-plane formalism of Gonthier (2008). No Coq/C source is transliterated and zero external Lean packages (`0` Mathlib) are imported.
 
-Officially registered on the **Palomar Registry** as **[`PALOMAR-2026-11-20-000011` (v2)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-20-000011&version=2)** at verified commit `327e1af57ab89eb66432603447fcb4b0fad74d18` (both `four_color_theorem` and `four_color_real_plane`, `0` project dependencies), building on **[`PALOMAR-2026-11-20-000011` (v1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-20-000011&version=1)** at verified commit `5827daedcf71c0f9992a29fda7ecb4c588d3a6b2` (tag `v1.0-palomar`, Combinatorial Four Color Theorem). Licensed under **Apache-2.0** ([`LICENSE`](./LICENSE), Copyright 2026 Harry Wang), with Palomar registry metadata in [`formalization.yaml`](./formalization.yaml) and comparator configuration in [`comparator.json`](./comparator.json).
+Officially registered on the **Palomar Registry** as **[`PALOMAR-2026-11-20-000011` (v2)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-20-000011&version=2)** at verified commit `327e1af57ab89eb66432603447fcb4b0fad74d18` (both `four_color_theorem` and `four_color_real_plane`, `0` project dependencies), building on **[`PALOMAR-2026-11-20-000011` (v1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-20-000011&version=1)** at verified commit `5827daedcf71c0f9992a29fda7ecb4c588d3a6b2` (tag `v1.0-palomar`, Combinatorial Four Color Theorem). Licensed under **Apache-2.0** ([`LICENSE`](./LICENSE), Copyright 2026 Harry Wang), with citation metadata in [`CITATION.cff`](./CITATION.cff), Palomar registry metadata in [`formalization.yaml`](./formalization.yaml), and comparator configuration in [`comparator.json`](./comparator.json).
 
 ---
 

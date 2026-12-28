@@ -1,0 +1,43 @@
+{
+  "upload_type": "software",
+  "title": "The Four Color Theorem (Combinatorial and Topological R^2) in Lean 4",
+  "version": "2.0.0",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Wang, Harry",
+      "affiliation": "Independent Researcher, China"
+    }
+  ],
+  "description": "<p>A self-contained, zero-dependency (<code>prelude</code>-only, zero Mathlib) <strong>Lean 4</strong> (<code>leanprover/lean4:v4.35.0</code>) formalization of both the <strong>Combinatorial Four Color Theorem</strong> (<code>Solution.four_color_theorem</code>) over finite orientable combinatorial hypermaps and the <strong>Topological R^2 Four Color Theorem</strong> (<code>Solution.four_color_real_plane</code>) over arbitrary (possibly unbounded or countably infinite) families of open connected regions of Dedekind-cut <code>Spec.Real &times; Spec.Real</code>, following the published mathematics of Robertson, Sanders, Seymour, and Thomas (1996/1997) and Gonthier (2008).</p><p>Verified independently by Lean's C++ kernel and the Rust <code>nanoda</code> kernel against a 288-line zero-import specification (<code>Challenge.lean</code>) using only the standard axioms <code>[propext, Classical.choice, Quot.sound]</code> (zero <code>sorry</code> outside <code>Challenge.lean</code>, zero <code>native_decide</code>), and officially registered on the Palomar Registry as <a href=\"https://palomar-registry.org/entry?id=PALOMAR-2026-11-20-000011&amp;version=2\"><code>PALOMAR-2026-11-20-000011</code> (v2)</a> (verified proof commit <code>327e1af57ab89eb66432603447fcb4b0fad74d18</code>, tag <code>v2.0-palomar</code>; superseding <code>v1</code> at <code>5827daedcf71c0f9992a29fda7ecb4c588d3a6b2</code>, tag <code>v1.0-palomar</code>).</p>",
+  "keywords": [
+    "Four Color Theorem",
+    "Lean 4",
+    "Formal Verification",
+    "Interactive Theorem Proving",
+    "Combinatorial Hypermap",
+    "Dedekind Cuts",
+    "Planar Graphs",
+    "Palomar Registry"
+  ],
+  "related_identifiers": [
+    {
+      "scheme": "url",
+      "identifier": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-20-000011&version=2",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.1006/jctb.1997.1750",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.1090/S1079-6762-96-00003-0",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    }
+  ]
+}
