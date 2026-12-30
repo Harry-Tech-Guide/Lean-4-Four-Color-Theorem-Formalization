@@ -141,6 +141,12 @@ lake env leanchecker --fresh Solution
 lake comparator --config comparator.json
 ```
 
+### Reusable Low-RAM Agent & GMP-Bitset Starter Kit
+
+The 16 GB consumer-RAM Lake build runners (`build_safe`, `verify_fast`), `lean-lsp` MCP proving rules, zero-import `Challenge.lean` / `Solution.lean` / `comparator.json` trust boundary, and zero-`native_decide` `@Nat.rec` CPS GMP-bitset reflection pattern (with theorem-boundary WHNF cache checkpointing and `nanoda` symbolic-vs-literal bitwise safety) have been extracted into a standalone, zero-dependency GitHub Template Repository:
+
+- **[`Harry-Tech-Guide/lean4-lowram-kernel-kit`](https://github.com/Harry-Tech-Guide/lean4-lowram-kernel-kit)** (`leanprover/lean4:v4.35.0`, Apache-2.0) — includes a self-contained 576-bit 2D labyrinth fixed-point worked example (`[propext, Quot.sound]` only) and turnkey GitHub Actions CI.
+
 ---
 
 ## Rules this project holds itself to
